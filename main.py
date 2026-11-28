@@ -15,7 +15,7 @@ HOW TO USE
 
 You normally only edit the two sections at the top. To use one analysis in your own
 script instead, see the HOW TO USE block at the top of its module
-(e.g. friction/friction_coefficient.py).
+(e.g. tribology_contact_mechanics/friction/friction_coefficient.py).
 """
 
 from pathlib import Path
@@ -96,30 +96,30 @@ MAKE_SURFACE_ROUGHNESS = False     # Ra, Rq, Rz ... (profiles) or Sa, Sq, Sz ...
 import numpy as np
 import pandas as pd
 
-from file_readers.tst import read_tst
-from friction.friction_coefficient import friction_per_cycle, steady_state_friction, save_friction_figure
-from fretting_loops.fretting_loops import (dissipated_energy_per_cycle, slip_regime, save_fretting_loop_figure,
+from tribology_contact_mechanics.file_readers.tst import read_tst
+from tribology_contact_mechanics.friction.friction_coefficient import friction_per_cycle, steady_state_friction, save_friction_figure
+from tribology_contact_mechanics.fretting_loops.fretting_loops import (dissipated_energy_per_cycle, slip_regime, save_fretting_loop_figure,
                                            save_dissipated_energy_figure)
-from wear_depth.in_situ_wear_depth import in_situ_wear_depth, loading_compliance_um_per_N, save_wear_depth_figure
-from file_readers.opdx import read_opdx
-from file_readers.dektak_csv import read_dektak_csv
-from wear_scar.profiles import level_profile, scar_size, save_profile_figure
-from wear_scar.wear_volume import level_height_map, wear_volume, save_height_map_figure, save_cross_sections_figure
-from wear_rate.archard import sliding_distance_m, specific_wear_rate, energy_wear_coefficient
-from hertz_contact.hertz_contact import ball_on_flat_contact
-from hertz_contact.contact_with_residual_stress import (add_residual_stress_to_contact_stresses,
+from tribology_contact_mechanics.wear_depth.in_situ_wear_depth import in_situ_wear_depth, loading_compliance_um_per_N, save_wear_depth_figure
+from tribology_contact_mechanics.file_readers.opdx import read_opdx
+from tribology_contact_mechanics.file_readers.dektak_csv import read_dektak_csv
+from tribology_contact_mechanics.wear_scar.profiles import level_profile, scar_size, save_profile_figure
+from tribology_contact_mechanics.wear_scar.wear_volume import level_height_map, wear_volume, save_height_map_figure, save_cross_sections_figure
+from tribology_contact_mechanics.wear_rate.archard import sliding_distance_m, specific_wear_rate, energy_wear_coefficient
+from tribology_contact_mechanics.hertz_contact.hertz_contact import ball_on_flat_contact
+from tribology_contact_mechanics.hertz_contact.contact_with_residual_stress import (add_residual_stress_to_contact_stresses,
                                                         save_contact_and_residual_stress_figure)
-from file_readers.residual_stress_csv import read_residual_stress_csv
-from surface_roughness.roughness_parameters import (profile_roughness, areal_roughness, suggested_cutoff_um,
+from tribology_contact_mechanics.file_readers.residual_stress_csv import read_residual_stress_csv
+from tribology_contact_mechanics.surface_roughness.roughness_parameters import (profile_roughness, areal_roughness, suggested_cutoff_um,
                                                     save_roughness_profile_figure)
-from shared_figures.figures import save_plot_figure
-from file_readers.hld import read_hld
-from file_readers.ara import read_ara
-from file_readers.anton_paar_txt import read_anton_paar_txt
-from indentation.oliver_pharr import oliver_pharr_analysis, save_load_depth_figure
-from hardness.hardness_statistics import (hardness_summary, vickers_from_indentation_hardness,
+from tribology_contact_mechanics.shared_figures.figures import save_plot_figure
+from tribology_contact_mechanics.file_readers.hld import read_hld
+from tribology_contact_mechanics.file_readers.ara import read_ara
+from tribology_contact_mechanics.file_readers.anton_paar_txt import read_anton_paar_txt
+from tribology_contact_mechanics.indentation.oliver_pharr import oliver_pharr_analysis, save_load_depth_figure
+from tribology_contact_mechanics.hardness.hardness_statistics import (hardness_summary, vickers_from_indentation_hardness,
                                           save_hardness_map_figure, save_hardness_profile_figure)
-from indentation.indent_checks import flag_invalid_indents, flag_indents_near_edge, edge_effect_test
+from tribology_contact_mechanics.indentation.indent_checks import flag_invalid_indents, flag_indents_near_edge, edge_effect_test
 
 TEST_SWITCHES = ("MAKE_FRICTION", "MAKE_FRETTING_LOOPS", "MAKE_WEAR_DEPTH", "MAKE_HERTZ_CONTACT", "MAKE_WEAR_RATE",
                  "MAKE_CONTACT_WITH_RESIDUAL_STRESS")       # the analyses that read TEST_FILES

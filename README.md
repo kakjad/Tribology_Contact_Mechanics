@@ -26,24 +26,39 @@ them with one script or use just the one you need.
 
 | Instrument | Format | Reader |
 |---|---|---|
-| Bruker UMT TriboLab | raw test `.tst` | `file_readers/tst.py` |
-| Bruker Data Viewer | text export `.txt` (used to check, not to analyse) | `file_readers/umt_txt.py` |
-| Bruker DektakXT / Vision64 | scan `.OPDx` | `file_readers/opdx.py` |
-| Bruker Vision64 | exported profile `.csv` | `file_readers/dektak_csv.py` |
-| Hysitron PI 89 | indentation curve `.hld`, tip area function `.ara` | `file_readers/hld.py`, `file_readers/ara.py` |
-| Anton Paar MHT / STeP | results export `.TXT` | `file_readers/anton_paar_txt.py` |
-| XRD toolkit (sin²ψ, separate repository) | residual-stress depth profile `.csv` | `file_readers/residual_stress_csv.py` |
+| Bruker UMT TriboLab | raw test `.tst` | `tribology_contact_mechanics/file_readers/tst.py` |
+| Bruker Data Viewer | text export `.txt` (used to check, not to analyse) | `tribology_contact_mechanics/file_readers/umt_txt.py` |
+| Bruker DektakXT / Vision64 | scan `.OPDx` | `tribology_contact_mechanics/file_readers/opdx.py` |
+| Bruker Vision64 | exported profile `.csv` | `tribology_contact_mechanics/file_readers/dektak_csv.py` |
+| Hysitron PI 89 | indentation curve `.hld`, tip area function `.ara` | `tribology_contact_mechanics/file_readers/hld.py`, `tribology_contact_mechanics/file_readers/ara.py` |
+| Anton Paar MHT / STeP | results export `.TXT` | `tribology_contact_mechanics/file_readers/anton_paar_txt.py` |
+| XRD toolkit (sin²ψ, separate repository) | residual-stress depth profile `.csv` | `tribology_contact_mechanics/file_readers/residual_stress_csv.py` |
 
 ## Installation
 
-You need Python (tested with 3.12) and the packages in `requirements.txt`:
+You need Python (tested with 3.12). Install this toolkit into your Python
+environment as a package, so that its analyses can be used from any folder,
+for example from a repository for one paper:
 
 ```
-pip install -r requirements.txt
+pip install -e "C:\path\to\Tribology_Contact_Mechanics"
 ```
 
-In PyCharm you can instead add them one by one under
-**Settings → Project: Tribology_Contact_Mechanics → Python Interpreter → +**.
+`-e` ("editable") links the installed package to this folder: changes made
+here, or pulled from GitHub, are used straight away without reinstalling. pip
+also installs the packages this toolkit needs (listed in `pyproject.toml`, the
+same as `requirements.txt`). In PyCharm, run the command in the **Terminal**
+tab at the bottom of the window; it uses the project's interpreter.
+
+To install straight from GitHub instead (e.g. on another computer):
+
+```
+pip install "git+https://github.com/kakjad/Tribology_Contact_Mechanics"
+```
+
+After installing, any script can use it, e.g.
+`from tribology_contact_mechanics.file_readers.hld import read_hld`.
+`main.py` also runs without installing, from this folder.
 
 ## Quick start: analyse one sample with `main.py`
 
@@ -65,8 +80,8 @@ run can be repeated exactly.
 Every module starts with a short **HOW TO USE** example. For instance:
 
 ```python
-from file_readers.tst import read_tst
-from friction.friction_coefficient import friction_per_cycle, steady_state_friction
+from tribology_contact_mechanics.file_readers.tst import read_tst
+from tribology_contact_mechanics.friction.friction_coefficient import friction_per_cycle, steady_state_friction
 
 test = read_tst(r"C:\path\to\your\WR_RT_TR1.tst")
 cycles = friction_per_cycle(test)
@@ -76,18 +91,20 @@ print(steady_state_friction(cycles, start_s=1200))
 ## Repository layout
 
 ```
-main.py              example pipeline with settings and on/off switches
-requirements.txt     packages to install
-file_readers/        one reader per file format -> five common formats
-shared_figures/      the journal figure style and figure-saving code
-friction/ fretting_loops/ wear_depth/ wear_scar/ wear_rate/
-surface_roughness/ hertz_contact/ indentation/ hardness/
-                     one package per analysis
+main.py            example pipeline with settings and on/off switches
+requirements.txt   packages to install
+pyproject.toml     makes this folder installable (see Installation)
+tribology_contact_mechanics/ the package itself:
+  file_readers/    one reader per file format -> five common formats
+  shared_figures/  the journal figure style and figure-saving code
+  friction/ fretting_loops/ wear_depth/ wear_scar/ wear_rate/
+  surface_roughness/ hertz_contact/ indentation/ hardness/
+                   one package per analysis
 ```
 
 ## The common data formats
 
-Every reader returns one of five formats, described in `file_readers/__init__.py`:
+Every reader returns one of five formats, described in `tribology_contact_mechanics/file_readers/__init__.py`:
 a **tribology test** table (`time_s`, `tangential_force_N`, `normal_force_N` positive
 when pressing, `stroke_position_um`, `vertical_position_um`), **surface heights**
 (a `HeightMap` in µm, or a profile table `position_um`, `height_um`), an

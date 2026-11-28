@@ -1,0 +1,29 @@
+# Makes this repository an installable Python package, so other code (e.g. one repository per
+# paper) can use it from any folder:
+#     pip install -e "C:\path\to\Tribology_Contact_Mechanics"                      (your own copy; edits apply at once)
+#     pip install "git+https://github.com/kakjad/Tribology_Contact_Mechanics"       (straight from GitHub)
+# and then:  from tribology_contact_mechanics.<analysis>.<module> import <function>
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tribology-contact-mechanics"
+version = "0.1.0"
+description = "Tribology and contact mechanics: friction, wear, indentation, hardness, Hertz contact"
+readme = "README.md"
+requires-python = ">=3.10"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+]
+
+[project.urls]
+Repository = "https://github.com/kakjad/Tribology_Contact_Mechanics"
+
+[tool.setuptools.packages.find]
+include = ["tribology_contact_mechanics", "tribology_contact_mechanics.*"]
