@@ -1,0 +1,6 @@
+# Packages used by Tribology_Contact_Mechanics (tested with Python 3.12 and the versions shown).
+# Install them all with:   pip install -r requirements.txt
+numpy>=2.0               # tested 2.5.5
+scipy>=1.11              # tested 1.18.1: curve fitting (indentation), statistics, image tools (wear scars)
+pandas>=2.0              # tested 3.1.1
+matplotlib>=3.8          # tested 3.11.2 (installs pillow, which writes the TIFF files; tested 13.0.0)

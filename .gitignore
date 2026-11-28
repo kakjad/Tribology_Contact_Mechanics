@@ -221,3 +221,57 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# PyCharm project settings (personal to each computer)
+.idea/
+
+# ---------------------------------------------------------------------------
+# Tribology_Contact_Mechanics: never commit measurement data or results (not public yet)
+# ---------------------------------------------------------------------------
+# outputs written by main.py and the analysis modules
+results/
+# a local data folder, if you keep one next to the code
+data/
+# Bruker UMT TriboLab raw tests
+*.tst
+# Bruker Dektak / Vision64 scans
+*.opdx
+*.OPDx
+*.opd
+# Hysitron indentation files
+*.hld
+*.ara
+*.tdm
+*.tdx
+*.hys
+*.ldf
+*.dlf
+*.scf
+# Anton Paar indentation projects
+*.mit
+# exports (Bruker .txt, Anton Paar .TXT, Hysitron analysis .txt), spreadsheets and tables
+*.txt
+*.TXT
+!requirements.txt
+*.csv
+*.xlsx
+*.xls
+# images and reports exported by instrument software
+*.tif
+*.tiff
+*.png
+*.jpg
+*.JPG
+*.jpeg
+*.bmp
+*.gif
+*.svg
+*.pdf
+# other non-code files that may sit in a data folder
+*.zip
+*.npy
+*.npz
+*.doc
+*.docx
+*.ppt
+*.pptx
